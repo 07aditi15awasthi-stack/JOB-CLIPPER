@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Job Clipper",
+  "version": "1.0.0",
+  "description": "Save job listings, track applications, and get deadline reminders.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "notifications",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Job Clipper",
+    "default_popup": "popup.html"
+  }
+}
