@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="logo" aria-hidden="true">JC</div>
+        <div class="header-copy">
+          <h1>Job Clipper</h1>
+          <p>Keep every application in one place</p>
+        </div>
+        <span id="total-count" class="total-count">0 jobs</span>
+      </header>
+
+      <section class="capture-panel">
+        <div class="panel-heading">
+          <div><h2>Save this job</h2><p id="capture-message">We’ll fill in anything we can find. You can edit every field.</p></div>
+          <button id="scan-button" class="subtle-button" type="button">Scan page</button>
+        </div>
+        <form id="job-form">
+          <div class="form-grid">
+            <label>Role / job title<input id="role" name="role" type="text" required placeholder="e.g. Data Analyst Intern" /></label>
+            <label>Company<input id="company" name="company" type="text" placeholder="Company name" /></label>
+            <label>Job link<input id="url" name="url" type="url" required placeholder="https://…" /></label>
+            <label>Application deadline<input id="deadline" name="deadline" type="date" /></label>
+          </div>
+          <label class="notes-label">Notes<textarea id="notes" name="notes" rows="2" placeholder="Contact, interview details, or anything to remember"></textarea></label>
+          <div class="form-actions">
+            <span id="form-status" role="status"></span>
+            <button class="primary-button" type="submit">Add to board</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="board-tools" aria-label="Board tools">
+        <input id="search" type="search" placeholder="Search roles, companies, notes…" />
+        <button id="test-reminder" class="subtle-button" type="button">Test reminder</button>
+        <button id="export-csv" class="primary-button" type="button">Export CSV</button>
+      </section>
+
+      <section id="board" class="board" aria-label="Job application board">
+        <div class="column" data-status="Saved">
+          <div class="column-heading"><h2>Saved</h2><span class="column-count">0</span></div>
+          <div class="cards"></div>
+        </div>
+        <div class="column" data-status="Applied">
+          <div class="column-heading"><h2>Applied</h2><span class="column-count">0</span></div>
+          <div class="cards"></div>
+        </div>
+        <div class="column" data-status="Interview">
+          <div class="column-heading"><h2>Interview</h2><span class="column-count">0</span></div>
+          <div class="cards"></div>
+        </div>
+        <div class="column" data-status="Result">
+          <div class="column-heading"><h2>Result</h2><span class="column-count">0</span></div>
+          <div class="cards"></div>
+        </div>
+      </section>
+
+      <dialog id="edit-dialog">
+        <form id="edit-form" method="dialog">
+          <div class="dialog-heading"><h2>Edit job</h2><button id="close-dialog" class="close-button" type="button" aria-label="Close">×</button></div>
+          <input id="edit-id" name="id" type="hidden" />
+          <label>Role / job title<input id="edit-role" name="role" type="text" required /></label>
+          <label>Company<input id="edit-company" name="company" type="text" /></label>
+          <label>Job link<input id="edit-url" name="url" type="url" required /></label>
+          <label>Application deadline<input id="edit-deadline" name="deadline" type="date" /></label>
+          <label>Status<select id="edit-status" name="status"><option>Saved</option><option>Applied</option><option>Interview</option><option>Result</option></select></label>
+          <label>Notes<textarea id="edit-notes" name="notes" rows="3"></textarea></label>
+          <div class="dialog-actions"><button id="delete-job" class="danger-button" type="button">Delete</button><button class="primary-button" type="submit">Save changes</button></div>
+        </form>
+      </dialog>
+
+      <footer>Saved on this browser · Drag cards between stages or use the status menu</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
